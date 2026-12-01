@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#F8F6F1"/>
+  <rect x="60" y="60" width="680" height="680" fill="none" stroke="#EDE6DC" stroke-width="2"/>
+  <circle cx="400" cy="360" r="84" fill="#EDE6DC"/>
+  <path d="M362 365c0-28 22-46 38-46s38 18 38 46c0 24-18 42-38 42s-38-18-38-42z" fill="none" stroke="#89917B" stroke-width="3"/>
+  <path d="M400 300v120M348 360h104" stroke="#B77C78" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <text x="400" y="495" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#252421" letter-spacing="2">SheTrade</text>
+  <text x="400" y="532" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#89917B" letter-spacing="4">ARTISANAL HANDMADE</text>
+</svg>

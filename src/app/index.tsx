@@ -1,98 +1,108 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import {
+  Alert,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <View style={styles.container}>
+      <StatusBar barStyle="dark-content" />
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <View style={styles.logoBox}>
+        <Text style={styles.logo}>SheTrade</Text>
+        <Text style={styles.tagline}>EMPOWER • CONNECT • GROW</Text>
+      </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <View style={styles.content}>
+        <Text style={styles.emoji}>🌸</Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <Text style={styles.heading}>
+          Empowering Women,
+          {"\n"}One Business at a Time.
+        </Text>
+
+        <Text style={styles.description}>
+          Discover amazing products from women entrepreneurs. Support their
+          dreams and help businesses grow.
+        </Text>
+
+        <TouchableOpacity
+          style={styles.primaryButton}
+          onPress={() => Alert.alert("Welcome to SheTrade!")}
+        >
+          <Text style={styles.primaryText}>Get Started →</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.footer}>Shop • Support • Empower</Text>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#FAF6FF",
+    paddingHorizontal: 25,
+    paddingTop: 65,
   },
-  safeArea: {
+  logoBox: {
+    alignItems: "center",
+  },
+  logo: {
+    fontSize: 34,
+    fontWeight: "bold",
+    color: "#7652C8",
+  },
+  tagline: {
+    fontSize: 10,
+    letterSpacing: 3,
+    color: "#9B83C9",
+    marginTop: 8,
+  },
+  content: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    justifyContent: "center",
+    alignItems: "center",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  emoji: {
+    fontSize: 65,
+    marginBottom: 25,
   },
-  title: {
-    textAlign: 'center',
+  heading: {
+    fontSize: 30,
+    fontWeight: "bold",
+    color: "#29213B",
+    textAlign: "center",
+    lineHeight: 40,
   },
-  code: {
-    textTransform: 'uppercase',
+  description: {
+    fontSize: 15,
+    color: "#777080",
+    textAlign: "center",
+    lineHeight: 25,
+    marginTop: 18,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  primaryButton: {
+    backgroundColor: "#7652C8",
+    width: "100%",
+    padding: 18,
+    borderRadius: 15,
+    alignItems: "center",
+    marginTop: 35,
+  },
+  primaryText: {
+    color: "#FFFFFF",
+    fontSize: 17,
+    fontWeight: "bold",
+  },
+  footer: {
+    color: "#9B83C9",
+    fontSize: 13,
+    marginTop: 45,
   },
 });

@@ -1,0 +1,199 @@
+/* SheTrade Product Gallery */
+
+.gallery-image-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #f8f6f3;
+}
+
+.gallery-main-image {
+  display: block;
+  width: 100%;
+  height: 440px;
+  object-fit: contain;
+  background: #f8f6f3;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #222;
+  font-size: 27px;
+  cursor: pointer;
+  box-shadow: 0 2px 12px #0002;
+  transition: 0.2s;
+}
+
+.gallery-arrow:hover {
+  background: #222;
+  color: white;
+}
+
+.gallery-arrow-left {
+  left: 15px;
+}
+
+.gallery-arrow-right {
+  right: 15px;
+}
+
+.gallery-thumbnails {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.gallery-thumbnail {
+  width: 75px;
+  height: 75px;
+  padding: 2px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.gallery-thumbnail.active {
+  border: 2px solid #222;
+}
+
+.gallery-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Large Image Viewer */
+
+.image-viewer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #111e;
+}
+
+.image-viewer-content {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-viewer-close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 5;
+  width: 45px;
+  height: 45px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.viewer-main-image {
+  max-width: 85%;
+  max-height: 65vh;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.viewer-main-image.zoomed {
+  transform: scale(1.8);
+  cursor: zoom-out;
+}
+
+.viewer-arrow {
+  position: absolute;
+  top: 40%;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.viewer-arrow-left {
+  left: 10px;
+}
+
+.viewer-arrow-right {
+  right: 10px;
+}
+
+.viewer-bottom {
+  margin-top: 18px;
+  color: white;
+  text-align: center;
+}
+
+.viewer-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.viewer-thumbnail {
+  width: 58px;
+  height: 58px;
+  padding: 2px;
+  border: 2px solid transparent;
+  background: white;
+  cursor: pointer;
+}
+
+.viewer-thumbnail.active {
+  border-color: white;
+}
+
+.viewer-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .gallery-main-image {
+    height: 300px;
+  }
+
+  .gallery-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .viewer-main-image {
+    max-width: 95%;
+    max-height: 55vh;
+  }
+
+  .viewer-arrow {
+    width: 38px;
+    height: 38px;
+  }
+}
